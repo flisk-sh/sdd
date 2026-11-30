@@ -36,7 +36,18 @@
     "deploy-delivered": "block",
     "change-verified": "block",
     "perf-budget": "block",
-    "risk-history": "block"
+    "risk-history": "block",
+    "gitattributes-eol": "report",
+    "cta-label": "report",
+    "next-cta": "report",
+    "worker-request-budget": "report",
+    "install-ignore-scripts": "report",
+    "curl-https-only": "report",
+    "log-injection": "report",
+    "workflow-checkout-safety": "report",
+    "model-deprecation": "report",
+    "llm-surface": "report",
+    "grasp": "report"
   },
   "queue": {
     "main_duplicates": {
