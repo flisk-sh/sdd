@@ -57,7 +57,9 @@
     "env-example-parity": "report",
     "seo-meta": "report",
     "site-files": "report",
-    "legal-pages": "report"
+    "legal-pages": "report",
+    "agent-surface": "report",
+    "crawl-trap": "report"
   },
   "queue": {
     "main_duplicates": {
