@@ -114,7 +114,7 @@ if [[ -z "$SRC" ]]; then
   command -v tar  >/dev/null 2>&1 || die "tar is required to unpack $REPO"
   CLEANUP_DIR="$(mktemp -d)"
   log "downloading ${REPO}@${REF} …"
-  curl -fsSL "https://codeload.github.com/${REPO}/tar.gz/${REF}" \
+  curl --proto =https -fsSL "https://codeload.github.com/${REPO}/tar.gz/${REF}" \
     | tar -xz --strip-components=1 -C "$CLEANUP_DIR" \
     || die "download/unpack of ${REPO}@${REF} failed — check the ref exists (e.g. --ref main or a release tag like v1.9.2) and your network"
   SRC="$CLEANUP_DIR"
