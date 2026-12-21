@@ -35,6 +35,9 @@ jobs:
           bash -n install.sh
           shellcheck install.sh
 
+      - name: install.sh downloads stay on https
+        run: bash tests/test_install_https_only.sh
+
   # Every non-merge commit in a pull request must carry a Signed-off-by line (DCO, see
   # CONTRIBUTING.md). Bot-authored commits are exempt. Same check as flisk-sh/flisk ci.yml.
   dco:
