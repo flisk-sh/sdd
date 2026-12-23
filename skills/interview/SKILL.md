@@ -19,7 +19,7 @@ Turn an unsettled engineering idea into a **traceable decision**: what problem t
 whom, within which constraints, and what evidence is still needed. One interviewer owns the
 conversation; optional helpers research or critique a bounded question, never interview the user.
 
-Brief prose follows `artifact_language`; headings/tokens stay stable per
+Brief prose follows artifact_language; headings/tokens stay stable per
 [`../_shared/artifact-language.md`](../_shared/artifact-language.md).
 
 ## Owner and inputs
@@ -46,7 +46,7 @@ offer a general discussion; do not force it through engineering checks or overwr
 ## Depth, questions, and evidence
 
 Resolve the question ceiling from explicit `--depth=easy|medium|hard`, else saved
-`interview_depth`, else `medium`. No opening depth-selection question. The adaptive interview
+interview_depth, else `medium`. No opening depth-selection question. The adaptive interview
 exception and ceilings live in [`../_shared/interview-depth.md`](../_shared/interview-depth.md).
 State the ceiling and the current reason for research/critique in one short line. Stop early
 when the decision is clear; depth never forces research or a quota of questions.
@@ -114,7 +114,7 @@ conversation artifact when writes are prohibited):
 
 1. All eight exact template headings are present with nonempty content.
 2. No template instruction comments or unfilled template placeholders remain.
-3. Exactly `status` / `owner` / `updated_at` / `depth`: `Draft`, identified owner (or explicitly
+3. Exactly `status` / `owner` / updated_at / `depth`: `Draft`, identified owner (or explicitly
    unassigned), today's date, resolved easy/medium/hard ceiling; no invented keys.
 4. §1 matches the actual raw user words verbatim; later changes did not replace the baseline.
 5. Repo write → file exists at the Git root's `docs/idea-brief.md`; no-write mode → brief is in

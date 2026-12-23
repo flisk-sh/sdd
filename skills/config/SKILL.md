@@ -67,7 +67,7 @@ Whoever owns the repo's setup — usually the lead who runs the pipeline first, 
    rule → [`./references/detection.md`](./references/detection.md).
 
 5. **Ask the six grouped questions in three `AskUserQuestion` calls.** Questions are grouped by
-   **decision**, not by key — a person tunes «how strict are the gates», not `gate_vet`. The six:
+   **decision**, not by key — a person tunes «how strict are the gates», not gate_vet. The six:
    host confirmation · model tier · strictness and gates · execution and commits · interview depth ·
    document language. Together they cover **21 of the 25 keys**. The four `cmd_*` keys are **not
    asked**: empty means the detection cascade reads the repo's own Makefile / package scripts /
@@ -114,7 +114,7 @@ Whoever owns the repo's setup — usually the lead who runs the pipeline first, 
 - **Regenerating the file from the template** because a key looked stale. That is how a
   hand-written comment or a hand-added key disappears. Patch key by key.
 - **Writing a detected host silently.** Detection is evidence for a question, never an answer.
-- **Offering `team_mode` / `workflow_mode` on a non-Claude host.** They clamp, and the clamp is
+- **Offering team_mode / workflow_mode on a non-Claude host.** They clamp, and the clamp is
   stated — an option that cannot work is worse than no option.
 - **Asking about `cmd_*`.** Empty = autodetect, which is the recommended answer; asking invites a
   pinned command that goes stale.

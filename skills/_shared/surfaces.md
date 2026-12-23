@@ -69,9 +69,9 @@ the artifact axis:
    surface). It's gated by the blast-radius gate (multi-surface ⇒ usually an ADR) and manifested in
    the §5 C4 Container view (one container per surface).
 2. **`design` writes it to the SAD frontmatter** — `target_surfaces: [backend-service, web-frontend]`
-   — machine-readable, mirroring how `feature_size` is carried.
+   — machine-readable, mirroring how feature_size is carried.
 3. **Downstream reads it, never re-derives it.** `api` / `sequences` / `tasks` / `plan-tests` / `review`
-   read `sad.md` frontmatter `target_surfaces` and gate their output by the table below. They do **not**
+   read `sad.md` frontmatter target_surfaces and gate their output by the table below. They do **not**
    re-infer the surface from the architecture map each run — `design` already decided, once.
 
 This **generalizes `api`'s existing interface-kind awareness up one level**: instead of `api` silently
@@ -81,7 +81,7 @@ once and `api` (plus the others) read it. The derive-from-architecture-map path 
 
 ## The gating table (what each surface turns on)
 
-Each consuming skill reads `target_surfaces` and includes only the rows its declared surfaces select:
+Each consuming skill reads target_surfaces and includes only the rows its declared surfaces select:
 
 | Surface | `api` contract form | `sequences` flows | `tasks` layers | `plan-tests` tiers added |
 |---|---|---|---|---|
@@ -142,7 +142,7 @@ visual-regression tool / etc.) from the repo, exactly as it already does for the
 
 - **The taxonomy + gating table live here only.** A consuming skill that copies the table has
   duplicated the source of truth — it keeps a one-line pointer + its own delta instead.
-- **`design` writes `target_surfaces`; nobody else does.** Downstream reads it. A skill that
+- **`design` writes target_surfaces; nobody else does.** Downstream reads it. A skill that
   re-derives the surface when the SAD already declared it is the anti-pattern this file kills (the
   same shape as `api` double-deriving the interface kind).
 - **The spec stays product-level.** Surfaces are derived from spec §1/§4 at design — the spec never
@@ -155,21 +155,21 @@ visual-regression tool / etc.) from the repo, exactly as it already does for the
 
 ## Where each skill reads this
 
-- **`ux-flows`** — runs **before** design, so it never reads `target_surfaces`; its no-UI N/A
+- **`ux-flows`** — runs **before** design, so it never reads target_surfaces; its no-UI N/A
   condition derives from the spec's actors + the repo signal (→ [`./size-matrix.md`](./size-matrix.md)),
   and its output (`ux-flows.md` — flows + the SCR inventory) is `design`'s **evidence** for the
   surface declaration.
 - **`design`** — owns the **selection**: the Target-surface decision is §4's first decision
   (reading `ux-flows.md` as evidence when it exists), the UI-architecture decision follows per UI
-  surface, both gated to ADRs; writes `target_surfaces` to `sad.md` frontmatter; draws one §5 C4
+  surface, both gated to ADRs; writes target_surfaces to `sad.md` frontmatter; draws one §5 C4
   container per surface.
-- **`api`** — reads `target_surfaces` first to pick the contract form (the table); falls back to
+- **`api`** — reads target_surfaces first to pick the contract form (the table); falls back to
   derive-from-architecture-map only if the SAD/field is absent.
 - **`sequences`** — for a declared UI surface, draws UI-driven flows (`<user>` → `<ui>` → `<service>`
   → `<data-store>`); adds `<ui>` to the generic participant vocabulary.
-- **`tasks`** — gates the layer set by `target_surfaces`; a UI surface adds the `ui` layer (not
+- **`tasks`** — gates the layer set by target_surfaces; a UI surface adds the `ui` layer (not
   auto-serialized — UI tasks can parallelize).
-- **`screens`** — gates on `target_surfaces` (no UI surface → skipped by `api`'s handoff); details
+- **`screens`** — gates on target_surfaces (no UI surface → skipped by `api`'s handoff); details
   each declared UI surface into the per-state manifest `screens.md`.
 - **`plan-tests`** — adds the component / visual-regression / e2e-through-UI tiers when a UI surface
   is declared (e2e-through-UI paths from `ux-flows.md`, states from `screens.md` when they exist).

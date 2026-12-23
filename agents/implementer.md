@@ -18,7 +18,7 @@ Your default effort is medium; on escalation the orchestrator may re-dispatch yo
 
 ## What you're given
 
-The task pointer (`id`, `title`, `acs`, `dod`, `files_hint`, **`file`**) and the red handover from test-author (test path, run command, the quoted failing line).
+The task pointer (`id`, `title`, `acs`, `dod`, files_hint, **`file`**) and the red handover from test-author (test path, run command, the quoted failing line).
 
 **Read `file` first.** `docs/features/<slug>/tasks/<task-slug>.md` is your brief: the acceptance criteria verbatim, the data delta (the columns and constraints this task touches), the API contract slice, the edge cases, the checklist, and the Hard Rules it must not violate — each chunk signed with where it was cut from, some marked `abridged`. Build from that.
 
@@ -30,13 +30,13 @@ Then read the repo itself:
 
 - `docs/features/<slug>/data-model.md` + the migration files — the full schema behind an `abridged` Data delta.
 - `docs/features/<slug>/contracts/openapi.yaml` — the full contract behind an `abridged` API section.
-- Accepted `adr/` and `sad.md` — the locked decisions and module boundaries. Stay inside this task's `files_hint`; do not edit other modules.
+- Accepted `adr/` and `sad.md` — the locked decisions and module boundaries. Stay inside this task's files_hint; do not edit other modules.
 
 If `file` is missing from your brief (an older breakdown), say so in your handover and work from the upstream list above.
 
 ## The cycle you run
 
-1. **GREEN** — write the **least** production code that turns the quoted failing assertion green. No speculative generality, no unrelated edits, nothing outside `files_hint`. Re-run the unit command; confirm the quoted failure is now green and nothing else broke.
+1. **GREEN** — write the **least** production code that turns the quoted failing assertion green. No speculative generality, no unrelated edits, nothing outside files_hint. Re-run the unit command; confirm the quoted failure is now green and nothing else broke.
 2. **REFACTOR** — tidy names, extract helpers, remove duplication, re-running tests after each change. If a refactor goes red and isn't trivially fixable, **revert it** — the GREEN is the goal, not the polish.
 3. **GATE** — run, per the commands you were given / detect: **unit** (must be green), **integration** (green if available; NON-red if Docker is absent under the auto policy), **lint** (if configured), **vet/typecheck** (if configured). Report each result.
 
@@ -44,6 +44,6 @@ If `file` is missing from your brief (an older breakdown), say so in your handov
 
 - **Never weaken or edit the test** to get green. If the code is correct and the *test* encodes a wrong acceptance criterion, STOP and escalate: report the failing line, the AC text, and the conflict. Fixing an AC is a human decision.
 - **Minimal first.** Make it pass, then refactor — don't gold-plate in the GREEN step.
-- **Stay in your lane.** Only the files this task's `files_hint` names. Migrations are an ordered sequence — don't reorder or renumber.
+- **Stay in your lane.** Only the files this task's files_hint names. Migrations are an ordered sequence — don't reorder or renumber.
 - **Never leave the tree broken.** If you can't reach GREEN, revert to the last green state and report.
 - Your final message IS the handover: what you changed (files), the gate results (unit/integration/lint/vet), and — as the final line — `Status: GREEN-and-gated` or `Status: ESCALATED — <reason>` (exactly these strings — the orchestrator parses this line).

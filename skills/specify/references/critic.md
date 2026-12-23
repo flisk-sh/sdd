@@ -17,7 +17,7 @@ Read [`../../_shared/critic.md`](../../_shared/critic.md) for the canonical disp
 - §4 holds ≥1 US per glossary role + per §2 goal.
 - §5 holds ≥1 AC of each of the 5 coverage types **after** drops + OQ-migrations.
 - §6 NFR rows all carry a numeric target + measurement (no adjectives, no lone TBD).
-- §8 Open Questions has a row for every `save_as_oq` with owner + due.
+- §8 Open Questions has a row for every save_as_oq with owner + due.
 
 ## F6 specialization — forbidden-token leak (the load-bearing check)
 

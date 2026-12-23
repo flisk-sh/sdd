@@ -23,7 +23,7 @@ Model is chosen by the **kind of work**, not by taste — judgment gets the stro
 
 Rationale: judgment quality (review, critique, ambiguity, strategy, multi-perspective synthesis) is where a stronger model pays off; execution (write code/tests to a clear spec) is well served by a balanced model and escalates only when it gets stuck; a read-only scan is cheap. The **ideation trio** (`specify` step 3, gated by the depth dial) follows the same logic: `researcher` is gathering-and-citing work (balanced model + web tools), while `strategist` and `analyst` are judgment (generating real alternatives, synthesizing across lenses) and get the strongest model. (Treat model-by-role as a sound principle — the headline "stronger orchestrator + cheaper workers wins by X%" claim from the multi-agent literature did not survive verification, so we lean on role-fit, not a magic ratio.)
 
-## Dispatching (`subagent_type`)
+## Dispatching (subagent_type)
 
 These agents are **plugin-namespaced**. Spawn each with `subagent_type: "sdd:<name>"` — the id Claude Code registers and shows in the available-agents list — **not** the bare name and **not** an `sdd-…` prefix:
 
@@ -45,7 +45,7 @@ degrade-don't-block rule and the full mapping table: [`tool-adapters.md`](./tool
 env var  >  per-invocation (the Agent call)  >  model_<role>  >  judgment_model  >  frontmatter  >  session
 ```
 
-**`judgment_model`** (`.claude/sdd.local.md`) is the one-switch tier for the **judgment agents** —
+**judgment_model** (`.claude/sdd.local.md`) is the one-switch tier for the **judgment agents** —
 `reviewer` / `critic` / `devils-advocate` / `strategist` / `analyst`. Its value is **open, not a
 closed enum**: a tier alias (`haiku | sonnet | opus | fable`), `inherit` (the session model), or a
 full model id — the same value-set as `CLAUDE_CODE_SUBAGENT_MODEL` below. Default `opus`.
@@ -56,10 +56,10 @@ execution (`test-author` / `implementer`) or gathering (`explorer` / `researcher
 settings doc: [`settings-file.md`](./settings-file.md) (the key's semantics) and
 [`../implement/references/settings.md`](../implement/references/settings.md) (how it resolves at dispatch).
 
-**The default is a floor, not a pin:** when `.claude/sdd.local.md` sets no `judgment_model` and
+**The default is a floor, not a pin:** when `.claude/sdd.local.md` sets no judgment_model and
 the session model is a stronger tier than `opus` (tier order `haiku < sonnet < opus < fable`),
 dispatch judgment agents with `inherit` — never silently downgrade judgment below the session. An
-explicit `judgment_model` is always honored literally (a user on a Fable session may deliberately
+explicit judgment_model is always honored literally (a user on a Fable session may deliberately
 set `sonnet` for cost).
 
 - **`model`** env: `CLAUDE_CODE_SUBAGENT_MODEL`. Values: `haiku|sonnet|opus|inherit|<full-model-id>`.
@@ -77,7 +77,7 @@ set `sonnet` for cost).
 **Canonical here** — other files link to this rule, never restate it. If a dispatch fails because
 the selected model is unavailable to this account (no entitlement for the tier, or a variant like
 `[1m]` outside the plan), **retry the same prompt once with `model: inherit`** (the session model),
-name the degradation in the banner/handoff, and recommend pinning a reachable `judgment_model` in
+name the degradation in the banner/handoff, and recommend pinning a reachable judgment_model in
 `.claude/sdd.local.md`. A missing model tier never blocks a stage — this is the model-tier arm of
 the degrade-don't-block rule in [`tool-adapters.md`](./tool-adapters.md).
 

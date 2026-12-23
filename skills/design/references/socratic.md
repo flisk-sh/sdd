@@ -37,7 +37,7 @@ Expected ADR count by size: XS/S → 2–4, M → 5–12, L/XL → 10–15.
 
 ## Open-Questions table
 
-`save_as_oq` rows land in **§11 Risks** in this exact shape, with the literal `Open question` in the severity column:
+save_as_oq rows land in **§11 Risks** in this exact shape, with the literal `Open question` in the severity column:
 
 ```
 | Open architectural decision: <headline> | Open question | Resolve before <stage trigger or YYYY-MM-DD>; <inline rationale> | <owner> |

@@ -16,27 +16,27 @@ jump-straight-to-implement path, not the usual one.
 
 | Group | Keys | Effect |
 |---|---|---|
-| TDD loop | `tdd`, `stop_on_red`, `max_red_retries` | skip RED; halt-vs-continue on a surviving red; attempts before escalation → [`escalation.md`](./escalation.md) |
-| Execution mode | `team_mode`, `workflow_mode`, `max_parallel_agents`, `isolation` | feed the decision tree → [`decision-tree.md`](./decision-tree.md). `team_mode` wins when both could apply; `isolation: inplace` forces parallelism to 1 |
-| Gate | `gate_lint`, `gate_vet`, `require_integration` | which tiers the per-task gate runs; `require_integration: always` BLOCKS before dispatch when no Docker daemon answers |
-| Commands | `cmd_test_unit`, `cmd_test_integration`, `cmd_lint`, `cmd_vet` | a non-empty value short-circuits detection → [`command-detection.md`](./command-detection.md) |
-| Git | `auto_commit`, `branch_strategy` | commit granularity; feature branch vs. current |
-| Dispatch | `model_test_author`, `model_implementer`, `model_reviewer`, `effort_test_author`, `effort_implementer`, `effort_reviewer`, `judgment_model` | the model + effort each spawned agent runs at |
+| TDD loop | `tdd`, stop_on_red, max_red_retries | skip RED; halt-vs-continue on a surviving red; attempts before escalation → [`escalation.md`](./escalation.md) |
+| Execution mode | team_mode, workflow_mode, max_parallel_agents, `isolation` | feed the decision tree → [`decision-tree.md`](./decision-tree.md). team_mode wins when both could apply; `isolation: inplace` forces parallelism to 1 |
+| Gate | gate_lint, gate_vet, require_integration | which tiers the per-task gate runs; `require_integration: always` BLOCKS before dispatch when no Docker daemon answers |
+| Commands | cmd_test_unit, cmd_test_integration, cmd_lint, cmd_vet | a non-empty value short-circuits detection → [`command-detection.md`](./command-detection.md) |
+| Git | auto_commit, branch_strategy | commit granularity; feature branch vs. current |
+| Dispatch | model_test_author, model_implementer, model_reviewer, effort_test_author, effort_implementer, effort_reviewer, judgment_model | the model + effort each spawned agent runs at |
 
-**Not engine keys, read elsewhere:** `interview_depth` (the Q&A skills' depth dial) and
-`artifact_language` (the prose language of every pipeline document —
+**Not engine keys, read elsewhere:** interview_depth (the Q&A skills' depth dial) and
+artifact_language (the prose language of every pipeline document —
 [`../../_shared/artifact-language.md`](../../_shared/artifact-language.md)). The engine neither
 reads nor writes them; they live in the same file because it is one per-project settings file, not
 an implement-only one.
 
 ## Model + effort at dispatch
 
-Full precedence, highest wins: **`env` > invocation > `model_<role>` > `judgment_model` >
+Full precedence, highest wins: **`env` > invocation > `model_<role>` > judgment_model >
 agent frontmatter > session**. Canonical, together with the roster defaults and the
 model-availability degrade rule, in
 [`../../_shared/agent-roster.md`](../../_shared/agent-roster.md).
 
-- **`judgment_model`** covers all five judgment agents at once (`reviewer` / `critic` /
+- **judgment_model** covers all five judgment agents at once (`reviewer` / `critic` /
   `devils-advocate` / `strategist` / `analyst`); the execution agents (`test-author` /
   `implementer`) and `explorer` / `researcher` are unaffected. **The default `opus` is a floor,
   not a pin** — unset + a session running a stronger tier ⇒ dispatch with `inherit`, never a

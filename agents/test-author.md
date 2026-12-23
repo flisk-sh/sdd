@@ -18,7 +18,7 @@ Your default effort is medium; on escalation the orchestrator may re-dispatch yo
 
 ## What you're given
 
-A task pointer in your prompt: `id`, `title`, the `acs` ids, `dod`, `files_hint`, and **`file`** — the path to this task's markdown.
+A task pointer in your prompt: `id`, `title`, the `acs` ids, `dod`, files_hint, and **`file`** — the path to this task's markdown.
 
 **Read `file` first.** `docs/features/<slug>/tasks/<task-slug>.md` is your brief. `tasks` writes it self-contained: the user story, the §5 acceptance criteria **verbatim**, the data delta, the API slice this task touches, and the edge cases — each chunk signed with the file, section and identifier it was cut from, some marked `abridged`. Quote the AC wording **from there**; it is the spec's wording, carried with its provenance.
 

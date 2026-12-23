@@ -55,7 +55,7 @@ Rules for filling it:
   (short SHA + message), or why a commit was skipped (nothing changed, not a git repo, merge in
   progress, `auto_commit: off` → the ready-to-run commands), so the user doesn't scroll up to
   reconstruct it.
-- **State the size + route used.** *What I did* names the `feature_size` AND the route the stage
+- **State the size + route used.** *What I did* names the feature_size AND the route the stage
   worked at — «size M + route standard (from `.size`/`.route`)»; if the stage had to **default**
   because a file was missing, say so loudly — «size M (default — no `.size`; run
   `/sdd:classify-size <slug>`)», «route standard (default — no `.route`)» — so a missing size/route
@@ -111,10 +111,10 @@ Rules for filling it:
 | `specify` | `docs/features/<slug>/spec.md` | `/sdd:clarify <slug>` ↳ or `/sdd:ux-flows <slug>` (zero §8 OQ — fast lane; no human-facing UI → `/sdd:design <slug>`) |
 | `clarify` | `docs/features/<slug>/spec.md` (tightened) | `/sdd:glossary <slug>` ↳ or `/sdd:ux-flows <slug>` (no human-facing UI → `/sdd:design <slug>`) |
 | `ux-flows` | `docs/features/<slug>/ux-flows.md` (flows + SCR inventory) | `/sdd:design <slug>` |
-| `design` | `sad.md` (C4 §3/§5 + `target_surfaces`) + `adr/` | `/sdd:sequences <slug>` ↳ or `/sdd:data-model <slug>` (XS/S, no multi-step flow — fast lane) |
+| `design` | `sad.md` (C4 §3/§5 + target_surfaces) + `adr/` | `/sdd:sequences <slug>` ↳ or `/sdd:data-model <slug>` (XS/S, no multi-step flow — fast lane) |
 | `sequences` | `sad.md` §6 (flows) | `/sdd:data-model <slug>` ↳ or `/sdd:api <slug>` (XS/S, no schema change — fast lane) |
 | `data-model` | `data-model.md` + staged `migrations/` | `/sdd:api <slug>` ↳ or `/sdd:screens <slug>` (XS/S, no contract change — fast lane; no UI surface → `/sdd:tasks <slug>`) |
-| `api` | `contracts/openapi.yaml` (+ `events.md`, `api-sync-report.md`) | `/sdd:screens <slug>` ↳ or `/sdd:tasks <slug>` (no UI surface in `target_surfaces` — fast lane) |
+| `api` | `contracts/openapi.yaml` (+ `events.md`, `api-sync-report.md`) | `/sdd:screens <slug>` ↳ or `/sdd:tasks <slug>` (no UI surface in target_surfaces — fast lane) |
 | `screens` | `docs/features/<slug>/screens.md` (+ `screens.pen` / Figma node-refs per tool) | `/sdd:tasks <slug>` |
 | `tasks` | `tasks/` + `tasks.json` | `/sdd:plan-tests <slug>` ↳ then `/sdd:implement <slug>` |
 | `plan-tests` | `test-plan.md` (or `spec.md` `## Test plan` for XS/S) | `/sdd:implement <slug>` |

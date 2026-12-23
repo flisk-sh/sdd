@@ -26,7 +26,7 @@ Lazy utility that fixes the meaning of a domain term in `CONTEXT.md` the moment 
 This is a capture utility, not a Socratic stage — it does **not** run the shared Socratic loop or critic. The one shared dependency is question phrasing:
 → [`../_shared/ask-style.md`](../_shared/ask-style.md)
 
-Term definitions follow `artifact_language` — the `## Glossary` heading and the other H2s stay English, the frontmatter stays the **template's** (`status: Living` + `updated_at:` — never write `artifact_language` or any other settings key into the file) → [`../_shared/artifact-language.md`](../_shared/artifact-language.md).
+Term definitions follow artifact_language — the `## Glossary` heading and the other H2s stay English, the frontmatter stays the **template's** (`status: Living` + `updated_at:` — never write artifact_language or any other settings key into the file) → [`../_shared/artifact-language.md`](../_shared/artifact-language.md).
 
 ## Owner
 
@@ -36,7 +36,7 @@ Whoever drives the conversation — anyone who spots ambiguity. Tech Lead approv
 
 - `<term>` — the domain word/phrase to fix. If not given, ask for it.
 - (Optional) `<slug>` — feature slug; targets `docs/features/<slug>/CONTEXT.md`. Absent → repo-root `CONTEXT.md`.
-- (Optional) `pending_glossary_terms` — a batch handed over by `specify` after it writes the spec. Process each term in turn.
+- (Optional) pending_glossary_terms — a batch handed over by `specify` after it writes the spec. Process each term in turn.
 - (Optional) an `undefined-term` finding from `clarify` — `clarify` invokes this skill **mid-stream**, one term at a time, the moment such a finding is Resolved (it never invents a meaning inline; the canonical definition lands here).
 - (Optional) proposed phrasings already surfaced in an interview/brainstorm — offer them as definition options instead of asking blank.
 
@@ -63,7 +63,7 @@ Whoever drives the conversation — anyone who spots ambiguity. Tech Lead approv
 - Any conflict with an existing entry is resolved (reported as duplicate, or disambiguated into distinct names).
 - Generic tech words are refused, not stored.
 - Empty H2 sections are pruned on bootstrap; `## Glossary` remains.
-- `updated_at` reflects today; standalone run → each changed `CONTEXT.md` committed after the self-check (in-flow call → the caller commits it).
+- updated_at reflects today; standalone run → each changed `CONTEXT.md` committed after the self-check (in-flow call → the caller commits it).
 
 ## Anti-patterns
 

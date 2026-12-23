@@ -6,11 +6,11 @@ The engine has three modes: **sequential single-agent TDD** (the floor everythin
 
 From step 4 (DAG) and step 2 (settings):
 
-- `task_count` — number of tasks.
-- `parallel_width` — max tasks runnable at once (widest Kahn layer).
-- `longest_chain` — critical-path length (informational; reported in the banner).
+- task_count — number of tasks.
+- parallel_width — max tasks runnable at once (widest Kahn layer).
+- longest_chain — critical-path length (informational; reported in the banner).
 - `size` — the feature `.size` (XS/S/M/L/XL), or M if absent.
-- settings: `team_mode`, `workflow_mode`, `isolation`, `max_parallel_agents`.
+- settings: team_mode, workflow_mode, `isolation`, max_parallel_agents.
 - runtime: is the `Workflow` tool available? is `TeamCreate` available?
 
 ## Eligibility
@@ -36,13 +36,13 @@ else:
     → SEQUENTIAL single-agent TDD (topo order)
 ```
 
-`team_mode` wins over `workflow_mode` when both could apply (a human-shaped team with a reviewer is the richer mode; the workflow is the unattended one).
+team_mode wins over workflow_mode when both could apply (a human-shaped team with a reviewer is the richer mode; the workflow is the unattended one).
 
 ## Guards (apply before dispatch — they can only make the engine safer)
 
 | Condition | Action |
 |---|---|
-| `team_mode: true` but `parallel_eligible` is false | Warn («team needs ≥2 parallel tasks and M+/≥4 tasks; this feature has <…>») and **downgrade** to the next applicable mode (workflow if eligible, else sequential). |
+| `team_mode: true` but parallel_eligible is false | Warn («team needs ≥2 parallel tasks and M+/≥4 tasks; this feature has <…>») and **downgrade** to the next applicable mode (workflow if eligible, else sequential). |
 | `max_parallel_agents > 1` and `isolation: inplace` | Clamp parallelism to 1 (two agents must never edit one working tree). Effectively sequential. |
 | `auto_commit: off` with team or workflow selected | Downgrade to **sequential** (warn). Both parallel modes advance by committing — a teammate's next worktree and the next Kahn layer start from the feature-branch HEAD; without commits HEAD never moves and later tasks can't see earlier code. |
 | `workflow_mode: off` | Never generate a Workflow, regardless of eligibility. |

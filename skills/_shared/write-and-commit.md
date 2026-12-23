@@ -77,7 +77,7 @@ git commit -m "<stage>: <slug> <doc>" -- <paths>
   Repo-level documents drop the slug (`survey: architecture-map.md`).
 - **The `.gitignore` patch** from the settings-file procedure ([`settings-file.md`](./settings-file.md))
   rides in the step's **first** commit. The settings file itself is never committed.
-- **Branch:** document stages commit to the **current** branch. `branch_strategy` is an
+- **Branch:** document stages commit to the **current** branch. branch_strategy is an
   `implement` rule only.
 
 ## 3. Guards — when not to commit
@@ -90,7 +90,7 @@ git commit -m "<stage>: <slug> <doc>" -- <paths>
 | a pre-commit hook fails | show its output, stop committing; never bypass with `--no-verify` |
 | the user has the same file **partially** staged (`git diff --cached` and `git diff` both touch it) | warn before committing: the commit takes the whole on-disk version of that file |
 
-`auto_commit` is shared by every stage: `per_task` and `per_phase` both mean «commit» for a
+auto_commit is shared by every stage: per_task and per_phase both mean «commit» for a
 document stage (the task/phase distinction only shapes `implement`); `off` means «print the
 commands, don't run them».
 

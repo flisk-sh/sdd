@@ -10,7 +10,7 @@
 
 - **On a repeat run the current value is the first option, marked «(Recommended)»** — so re-running
   `/sdd:config` shows what the project is set to today and changes nothing by accident.
-- **Group by decision, not by key.** A person tunes «how strict are the gates», not `gate_vet`.
+- **Group by decision, not by key.** A person tunes «how strict are the gates», not gate_vet.
   One answer therefore writes several keys, and the `old → new` output names each one.
 - **When the current state matches no option exactly** — the normal case after a host clamp, or
   after someone hand-edited one key of a bundle — do **not** force it into the nearest option.
@@ -23,14 +23,14 @@
 | # | Call | Question (the decision) | Keys it writes |
 |---|---|---|---|
 | 0 | opening | Stay on defaults, or tune? | none — the fork |
-| 1 | 1 | Which tool is this session running in? | none directly; **clamps** `team_mode` · `workflow_mode` · `max_parallel_agents` on a non-Claude host |
-| 2 | 1 | Which model tier should the agents run at? | `judgment_model` · `model_test_author` · `model_implementer` · `model_reviewer` · `effort_test_author` · `effort_implementer` · `effort_reviewer` |
-| 3 | 2 | How strict should the tests and gates be? | `tdd` · `stop_on_red` · `max_red_retries` · `gate_lint` · `gate_vet` · `require_integration` |
-| 4 | 2 | How should tasks execute and commit? | `team_mode` · `workflow_mode` · `max_parallel_agents` · `isolation` · `auto_commit` · `branch_strategy` |
-| 5 | 3 | How deeply should the pipeline interview you? | `interview_depth` |
-| 6 | 3 | Which language are the documents written in? | `artifact_language` |
+| 1 | 1 | Which tool is this session running in? | none directly; **clamps** team_mode · workflow_mode · max_parallel_agents on a non-Claude host |
+| 2 | 1 | Which model tier should the agents run at? | judgment_model · model_test_author · model_implementer · model_reviewer · effort_test_author · effort_implementer · effort_reviewer |
+| 3 | 2 | How strict should the tests and gates be? | `tdd` · stop_on_red · max_red_retries · gate_lint · gate_vet · require_integration |
+| 4 | 2 | How should tasks execute and commit? | team_mode · workflow_mode · max_parallel_agents · `isolation` · auto_commit · branch_strategy |
+| 5 | 3 | How deeply should the pipeline interview you? | interview_depth |
+| 6 | 3 | Which language are the documents written in? | artifact_language |
 
-**21 keys.** The remaining four — `cmd_test_unit`, `cmd_test_integration`, `cmd_lint`, `cmd_vet` —
+**21 keys.** The remaining four — cmd_test_unit, cmd_test_integration, cmd_lint, cmd_vet —
 are **never asked**. Empty means the command-detection cascade reads the repo's own Makefile,
 package scripts and language manifests, which is a better answer than a command pinned once and
 left to rot. They stay in the derived list of the step-6 output, named as «left empty for
@@ -57,8 +57,8 @@ autodetect».
 
 ### Q1 — host confirmation
 
-> **CONTEXT.** Два налаштування пайплайна працюють лише в Claude Code: `team_mode` (команда агентів
-> через `TeamCreate`) і `workflow_mode` (динамічний `Workflow`, який паралелить незалежні задачі).
+> **CONTEXT.** Два налаштування пайплайна працюють лише в Claude Code: team_mode (команда агентів
+> через `TeamCreate`) і workflow_mode (динамічний `Workflow`, який паралелить незалежні задачі).
 > У Codex CLI і Cursor цих механізмів немає, тому движок там завжди йде послідовно одним агентом.
 > **WHY IT MATTERS.** Якщо записати їх увімкненими на хості, де їх немає, налаштування виглядатиме
 > робочим, а поводитиметься інакше — і зрозуміє це людина аж на `implement`. Тому підтверджуємо
@@ -73,16 +73,16 @@ autodetect».
 
 > **CONTEXT.** Пайплайн запускає два різні типи агентів. Виконавці (`test-author`, `implementer`)
 > пишуть тести й код. Судді (`reviewer`, `critic`, `devils-advocate`, `strategist`, `analyst`)
-> оцінюють: шукають дірки в специфікації, рецензують дифи, атакують ідею. Один ключ `judgment_model`
+> оцінюють: шукають дірки в специфікації, рецензують дифи, атакують ідею. Один ключ judgment_model
 > задає рівень моделі одразу всім пʼятьом суддям, а `model_<роль>` — окремо кожному виконавцю.
 > **WHY IT MATTERS.** Питаю прямо, бо сесія принципово не бачить списку моделей, доступних твоєму
 > акаунту: підбір наосліп дав би налаштування, яке падає при першому ж диспатчі. Якщо обрана модель
 > усе-таки недоступна, диспатч один раз повторюється на `inherit` (модель поточної сесії) і не
 > блокує стадію. **READ OPTIONS.**
 
-- **«Судді на opus, виконавці на sonnet» (Recommended)** — Дефолт: `judgment_model: opus`, `model_test_author` і `model_implementer` на `sonnet`, `model_reviewer` на `opus`. Логіка проста: судження окупає сильнішу модель, механічне написання тесту — ні. Зусилля (`effort_*`) лишаються `medium` для виконавців і `high` для рецензента, а на великих фічах (L/XL) движок сам піднімає виконавців до `high`. Дефолт `opus` тут це підлога, а не пін: якщо сесія працює на сильнішому рівні, судді підуть на `inherit` замість тихого зниження.
+- **«Судді на opus, виконавці на sonnet» (Recommended)** — Дефолт: `judgment_model: opus`, model_test_author і model_implementer на `sonnet`, model_reviewer на `opus`. Логіка проста: судження окупає сильнішу модель, механічне написання тесту — ні. Зусилля (`effort_*`) лишаються `medium` для виконавців і `high` для рецензента, а на великих фічах (L/XL) движок сам піднімає виконавців до `high`. Дефолт `opus` тут це підлога, а не пін: якщо сесія працює на сильнішому рівні, судді підуть на `inherit` замість тихого зниження.
 - **«Усе на sonnet»** — `judgment_model: sonnet` плюс усі три `model_*` на `sonnet`. Це підтримуваний шлях для акаунтів без доступу до Opus: пайплайн проходить повністю, рецензії стають трохи поверховішими. Дешевше й швидше. Якщо в тебе немає Opus, обирай саме це, а не дефолт, бо тоді ти бачиш реальний рівень одразу, а не через деградацію.
-- **«Успадкувати модель сесії»** — `judgment_model` і всі три `model_*` стають `inherit`: кожен агент іде на тій моделі, на якій працює сесія. Ключі `effort_*` при цьому **не змінюються**: `inherit` не входить у їхній набір значень (`low | medium | high | xhigh | max` або число), тож вони лишаються як були — це буде названо в списку «виведено, а не запитано». Найпростіший варіант, коли не хочеш думати про рівні взагалі, і найпередбачуваніший за вартістю. Мінус: судді втрачають окремий важіль, тобто рецензія вже не може бути сильнішою за решту роботи.
+- **«Успадкувати модель сесії»** — judgment_model і всі три `model_*` стають `inherit`: кожен агент іде на тій моделі, на якій працює сесія. Ключі `effort_*` при цьому **не змінюються**: `inherit` не входить у їхній набір значень (`low | medium | high | xhigh | max` або число), тож вони лишаються як були — це буде названо в списку «виведено, а не запитано». Найпростіший варіант, коли не хочеш думати про рівні взагалі, і найпередбачуваніший за вартістю. Мінус: судді втрачають окремий важіль, тобто рецензія вже не може бути сильнішою за решту роботи.
 - **«Судді на fable»** — `judgment_model: fable` піднімає всіх пʼятьох суддів на рівень Fable, виконавці лишаються на `sonnet`. Має сенс, коли болить саме якість рецензій і критики специфікацій. Потребує доступу до цього рівня в акаунта, інакше диспатч один раз відкотиться на `inherit`.
 
 ---
@@ -106,7 +106,7 @@ autodetect».
 ### Q4 — execution and commits
 
 > **CONTEXT.** `implement` бере `tasks.json`, будує граф залежностей і виконує задачі. Він може йти
-> послідовно одним агентом, командою агентів (`team_mode`) або динамічним Workflow, який паралелить
+> послідовно одним агентом, командою агентів (team_mode) або динамічним Workflow, який паралелить
 > незалежні гілки. Паралельні агенти працюють кожен у своєму git worktree — це окрема робоча копія
 > репозиторію, щоб двоє не правили ті самі файли. **WHY IT MATTERS.** Паралельність економить час
 > на широкому графі й нічого не дає на вузькому, зате завжди ускладнює читання логу. Гранулярність
@@ -140,7 +140,7 @@ autodetect».
 
 ### Q6 — document language
 
-> **CONTEXT.** `artifact_language` задає мову, якою пишеться **проза** документів пайплайна:
+> **CONTEXT.** artifact_language задає мову, якою пишеться **проза** документів пайплайна:
 > специфікації, архітектурного документа, ADR, моделі даних, задач, тест-плану, рецензій,
 > чейнджлогу. Структура при цьому завжди лишається англійською — заголовки секцій, ключі
 > frontmatter, вердикти, стани трекера, ключові слова Mermaid, машинні поля `tasks.json` і
