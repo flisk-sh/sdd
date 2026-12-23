@@ -82,7 +82,9 @@
     "vite-client-types": "report",
     "endowment": "report",
     "workflow-pipe-to-shell": "report",
-    "shared-files": "report"
+    "shared-files": "report",
+    "shared-legal-pages": "report",
+    "third-party-hosts": "report"
   },
   "queue": {
     "main_duplicates": {
