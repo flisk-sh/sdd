@@ -9,7 +9,7 @@
 The loaded `tasks.json` must satisfy the shape from the `tasks` skill:
 
 - top-level `{ slug, tasks: [...] }`.
-- each task: `id` (unique), `title`, `layer`, `deps` (array of existing ids), `acs` (array), `dod` (string), `files_hint` (array), `file` (repo-relative path to the task's markdown, `docs/features/<slug>/tasks/<task-slug>.md`). Optional: `status` (`todo | in_progress | blocked | review | done`; absent = `todo`, so an older breakdown still loads) — read for resume per [`./tdd-loop.md`](./tdd-loop.md) §Status protocol.
+- each task: `id` (unique), `title`, `layer`, `deps` (array of existing ids), `acs` (array), `dod` (string), files_hint (array), `file` (repo-relative path to the task's markdown, `docs/features/<slug>/tasks/<task-slug>.md`). Optional: `status` (`todo | in_progress | blocked | review | done`; absent = `todo`, so an older breakdown still loads) — read for resume per [`./tdd-loop.md`](./tdd-loop.md) §Status protocol.
 - `file` must resolve to a file on disk. Missing key, or a path that doesn't exist → the breakdown predates the self-contained task format (or was hand-edited): say so, fall back to the JSON fields + the upstream artifacts below for that task, and note in the run banner that the agents are working without an inlined brief. (The `_scaffold` set below is exempt — it has no task markdown, and it is redirected out of this engine anyway.)
 - `deps` forms a DAG (no cycles) — verified in step 4. A cycle is a hard error: report the cycle and stop (it is a `tasks` bug, not an `implement` one).
 
@@ -52,11 +52,11 @@ A `layer: migration` task with **no** staged file under the feature's `migration
 
 ## `ui`-layer tasks
 
-A `layer: ui` task (present only when `sad.md` frontmatter `target_surfaces` declares a UI surface — `web-frontend` / `mobile-app` / `desktop-app`) runs through the **same TDD cycle** as any other task; it just follows the **repo's frontend test convention** — component / e2e-through-UI runners detected from `package.json` scripts (Playwright / Storybook / a visual-diff tool / etc.) — **not** a backend assumption. No engine change: command-detection already picks up frontend scripts in its cascade.
+A `layer: ui` task (present only when `sad.md` frontmatter target_surfaces declares a UI surface — `web-frontend` / `mobile-app` / `desktop-app`) runs through the **same TDD cycle** as any other task; it just follows the **repo's frontend test convention** — component / e2e-through-UI runners detected from `package.json` scripts (Playwright / Storybook / a visual-diff tool / etc.) — **not** a backend assumption. No engine change: command-detection already picks up frontend scripts in its cascade.
 
 **Reuse the UI foundation (don't reinvent).** A `ui` task **composes the existing design system** from `architecture-map.md` §Frontend and the `docs/design-system.md` inventory — reuse the existing components / shared primitives, pull design tokens (colors / spacing / typography) from the repo's token source, and build in the repo's **one** styling approach. When `docs/features/<slug>/screens.md` exists, **build the screen to the states it declares** (default / loading / empty / error / … — the manifest is the contract) and **reuse the components the manifest names**; a **NEW** component only when no existing primitive fits — built in the repo's styling approach and **registered back into the `docs/design-system.md` §Component inventory** (flip its «Registered» row). Libraries: always the repo's existing ones — a **new dependency only as a last resort, confirmed with the user**, never silently added. Find the **closest existing screen/component** (the §Frontend UI precedent) and extend/compose it. This is the frontend echo of "match the repo + copy the closest precedent" → [`../../_shared/surfaces.md`](../../_shared/surfaces.md).
 
 ## Repo state
 
 - Note the current branch. If `branch_strategy: feature` and the repo is on its default branch, create/switch to a feature branch before any commit (see [`settings.md`](./settings.md)).
-- Do not touch unrelated dirty changes — work only the files each task's `files_hint` names.
+- Do not touch unrelated dirty changes — work only the files each task's files_hint names.

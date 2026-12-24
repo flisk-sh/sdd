@@ -49,7 +49,7 @@ Five load-bearing properties, in priority order:
 
 **Not here:** RICE or any scoring (order IS the prioritization), dates (a decomposition, not a
 promise), solution detail (lives in the feature's spec). Question phrasing →
-[`../_shared/ask-style.md`](../_shared/ask-style.md); prose follows `artifact_language`, table
+[`../_shared/ask-style.md`](../_shared/ask-style.md); prose follows artifact_language, table
 structure and the `Status` / `Size` values stay English → [`../_shared/artifact-language.md`](../_shared/artifact-language.md).
 
 ## Owner
@@ -158,7 +158,7 @@ Whoever owns product direction (PM / lead / the solo maintainer).
    one), commit nothing, and hand off straight to `/sdd:specify <slug>`.
 
 6. **Complete.** Fill what is still placeholder in `docs/roadmap.md` (fog vocabulary, decisions so
-   far, the mermaid graph); set `updated_at`.
+   far, the mermaid graph); set updated_at.
 
 7. **Structural self-check** — per [`../_shared/self-check.md`](../_shared/self-check.md), re-read
    from disk, verify **6 items**:
@@ -179,7 +179,7 @@ Whoever owns product direction (PM / lead / the solo maintainer).
       `## Open decisions`, `Type ∈ {research, prototype, grilling, task}` and `Owner ∈ {agent,
       human}` — a role, never a person's name. The frontmatter carries exactly the template's keys,
       none invented.
-   6. Zero dates outside `## Shipped` (`\b20\d\d-` scan) and `updated_at` = today.
+   6. Zero dates outside `## Shipped` (`\b20\d\d-` scan) and updated_at = today.
 
    Fix + re-check ≤2 cycles; surface the rest.
 
@@ -214,7 +214,7 @@ Whoever owns product direction (PM / lead / the solo maintainer).
   `Out of scope` · `Open decisions`), `Decisions so far` as gists-with-links, the dependency graph
   that owns every edge, and execution waves that respect the graph with a named zone per parallel
   step.
-- No scores, no dates outside Shipped; no XS–XL on a `fog` row; `updated_at` current.
+- No scores, no dates outside Shipped; no XS–XL on a `fog` row; updated_at current.
 
 ## Anti-patterns
 

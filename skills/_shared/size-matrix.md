@@ -81,15 +81,15 @@ schema change still runs `data-model` — on every route.
 | Stage | Skip when (the N/A condition) | Who evaluates/offers it |
 |---|---|---|
 | `clarify` | the spec came out with **zero §8 open questions** and no AC was flagged ambiguous during specify | `specify`'s handoff |
-| `ux-flows` | **no human-facing UI** — every spec §4 actor is a system/service (API-to-API, worker, scripted CLI), **or** the repo has no UI at all (`architecture-map.md` `frontend: ""` and no `docs/design-system.md`). `target_surfaces` doesn't exist yet at this point — the condition deliberately derives from the spec's actors + the repo signal; the **formal** surface declaration is made by `design`, which reads `ux-flows.md` as input | `clarify`'s handoff (`specify`'s when clarify was legally skipped) |
+| `ux-flows` | **no human-facing UI** — every spec §4 actor is a system/service (API-to-API, worker, scripted CLI), **or** the repo has no UI at all (`architecture-map.md` `frontend: ""` and no `docs/design-system.md`). target_surfaces doesn't exist yet at this point — the condition deliberately derives from the spec's actors + the repo signal; the **formal** surface declaration is made by `design`, which reads `ux-flows.md` as input | `clarify`'s handoff (`specify`'s when clarify was legally skipped) |
 | `sequences` | **one actor and no multi-step runtime flow** — a single request/response or a pure rule change; nothing an `alt`-branch diagram would reveal | `design`'s handoff |
 | `data-model` | **no schema change** — no new entity, column, index, or migration | `sequences`' handoff |
 | `api` | **no contract change** — no new/changed endpoint, event, CLI command, or public signature (the skill also self-skips on «no external interface»). `api` **accepts a legally-skipped `data-model`** (no schema change) — it derives from the existing schema; its hard gate fires only when a schema change exists | `data-model`'s handoff |
-| `screens` | **no UI surface declared** — `sad.md` frontmatter `target_surfaces` contains none of `web-frontend` / `mobile-app` / `desktop-app` | `api`'s handoff (carried forward when `api` is itself N/A) |
+| `screens` | **no UI surface declared** — `sad.md` frontmatter target_surfaces contains none of `web-frontend` / `mobile-app` / `desktop-app` | `api`'s handoff (carried forward when `api` is itself N/A) |
 | `plan-tests` | never fully skipped — it **collapses to the inline `## Test plan`** in `spec.md` (cheap; always inline on `quick`); skip entirely only when every task's DoD already names its test | `tasks`' handoff |
 
 **Never skippable — on any route:** `specify` (the spec is the trace anchor), `design` (declares
-`target_surfaces` + the ADR gate), `tasks` (`implement` consumes `tasks.json`), `implement`,
+target_surfaces + the ADR gate), `tasks` (`implement` consumes `tasks.json`), `implement`,
 `review`, `ship`. The shortest legal route is therefore
 `specify → design → tasks → implement → review → ship` — a `quick` XS feature closes in one session.
 
@@ -100,7 +100,7 @@ skip-question into `design`'s handoff, and so on) — on `quick` the stage walks
 
 ## Surface count is a second scaling axis
 
-Size (XS–XL) is the *depth* dial; the number of **target surfaces** a feature declares (in `design`, written to `sad.md` frontmatter `target_surfaces` → [`./surfaces.md`](./surfaces.md)) is a second, *breadth* axis on the artifact set. Each surface adds its own work: a UI surface (`web-frontend` / `mobile-app` / `desktop-app`) adds the `ui` task layer, UI-driven §6 flows, and the component / visual-regression / e2e-through-UI test tiers; a `cli` / `worker` / `library-sdk` surface adds its own contract form + flows. So a multi-surface feature (`[backend-service, web-frontend]`) is genuinely **larger** than a single-surface one of the same XS/S/M class — no new column here, but expect more tasks, more flows, and more test rows per extra surface.
+Size (XS–XL) is the *depth* dial; the number of **target surfaces** a feature declares (in `design`, written to `sad.md` frontmatter target_surfaces → [`./surfaces.md`](./surfaces.md)) is a second, *breadth* axis on the artifact set. Each surface adds its own work: a UI surface (`web-frontend` / `mobile-app` / `desktop-app`) adds the `ui` task layer, UI-driven §6 flows, and the component / visual-regression / e2e-through-UI test tiers; a `cli` / `worker` / `library-sdk` surface adds its own contract form + flows. So a multi-surface feature (`[backend-service, web-frontend]`) is genuinely **larger** than a single-surface one of the same XS/S/M class — no new column here, but expect more tasks, more flows, and more test rows per extra surface.
 
 ## SAD size behaviour
 

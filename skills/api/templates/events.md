@@ -50,7 +50,7 @@ maps to an enqueue/deliver message in a §6 diagram.
 
 <!-- Pull these numbers from the §6 retry note and dead-letter branch — do not invent them. -->
 
-- **Idempotency:** consumers dedupe on `event_id` (a redelivery carries the same id).
+- **Idempotency:** consumers dedupe on event_id (a redelivery carries the same id).
 - **Retry:** `<N>` attempts with exponential backoff.
 - **Dead-letter:** route to `<channel-name>.dlq` after `<N>` failed attempts; on-call drains it.
 

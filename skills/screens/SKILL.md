@@ -26,12 +26,12 @@ from the `docs/design-system.md` inventory — a `NEW:` component only with a
 why-no-primitive-fits justification. The visuals are drawn per the canon's `tool`; whatever the
 tool, **the manifest is the contract** — downstream never reads the raw Figma/`.pen` file.
 
-**Optional by surface:** its N/A condition (no UI surface in `sad.md` `target_surfaces`) lives in
+**Optional by surface:** its N/A condition (no UI surface in `sad.md` target_surfaces) lives in
 [`../_shared/size-matrix.md`](../_shared/size-matrix.md) and is evaluated by `api`'s handoff
 (carried forward when `api` itself is N/A). Invoked directly, it always runs.
 
 Question phrasing → [`../_shared/ask-style.md`](../_shared/ask-style.md). Manifest prose follows
-`artifact_language` — state tokens (`default`/`loading`/…), SCR ids, component names and
+artifact_language — state tokens (`default`/`loading`/…), SCR ids, component names and
 source-refs stay English → [`../_shared/artifact-language.md`](../_shared/artifact-language.md).
 
 ## Owner
@@ -42,7 +42,7 @@ built screens against this manifest.
 ## Inputs
 
 - `<slug>` — feature slug.
-- **Gate (hard-refuse if missing):** `docs/features/<slug>/sad.md` — `target_surfaces` + the §6
+- **Gate (hard-refuse if missing):** `docs/features/<slug>/sad.md` — target_surfaces + the §6
   branches feed the state derivation. Absent → STOP: «run `design <slug>` first».
 - (Expected) `docs/features/<slug>/ux-flows.md` — the SCR inventory this manifest details.
   **Absent → soft**: offer `/sdd:ux-flows <slug>` first, or derive the inventory from spec §4 +
@@ -55,10 +55,10 @@ built screens against this manifest.
 ## Protocol
 
 1. **Gate + read.** `test -f docs/features/<slug>/sad.md` → missing = refuse with the pointer
-   above. Read `target_surfaces` (no UI surface declared → say so and STOP — this stage is for UI
+   above. Read target_surfaces (no UI surface declared → say so and STOP — this stage is for UI
    features; the upstream handoff normally skips it). Read `ux-flows.md` (or run the soft fallback
    above), `docs/design-system.md` (`tool` + inventory), `sad.md` §6, `contracts/`, spec §5. Read
-   `interview_depth` (else medium; `--depth=` wins) — it governs the per-screen confirm volume.
+   interview_depth (else medium; `--depth=` wins) — it governs the per-screen confirm volume.
 2. **Derive states per screen.** For each `SCR-NN` from the inventory, list the **full state set**:
    `default` + every state the ACs / §6 branches / contract errors imply; a state class that
    genuinely doesn't apply gets one explicit `N/A: <reason>` row. Pick the components per state —
@@ -66,8 +66,8 @@ built screens against this manifest.
    fits, with the one-line why. Confirm per screen Socratically (medium/hard: one
    `AskUserQuestion` per screen — Accept / Fix / Save-as-OQ / Drop; easy: derive + ledger, ask
    only where the AC↔state mapping is genuinely ambiguous).
-3. **Draw per the canon's `tool`.** `figma` → draw into the canon's `figma_file` via the Figma MCP,
-   record the node-id per state; `pencil` → `batch_design` into
+3. **Draw per the canon's `tool`.** `figma` → draw into the canon's figma_file via the Figma MCP,
+   record the node-id per state; `pencil` → batch_design into
    `docs/features/<slug>/screens.pen`, record node ids; `code` → inline markdown wireframes in the
    manifest. **Degrade, don't block**: the tool's MCP unavailable in this session → fall back to
    `code` mode and name the degradation in the manifest §Source + the handoff
@@ -77,7 +77,7 @@ built screens against this manifest.
    (frontmatter `tool` copied from the canon; §Source). Steps 2–3 run screen by screen; write each
    `### SCR-NN` section (and any §New components rows it adds) **as soon as that screen is
    confirmed and drawn** — progressive writes per
-   [`../_shared/write-and-commit.md`](../_shared/write-and-commit.md). Stamp `updated_at` after the
+   [`../_shared/write-and-commit.md`](../_shared/write-and-commit.md). Stamp updated_at after the
    last screen. No commit yet — it follows the self-check.
 5. **Structural self-check** — per [`../_shared/self-check.md`](../_shared/self-check.md): re-read
    the manifest from disk and verify **4 items**: (1) every `SCR-NN` from `ux-flows.md` has a

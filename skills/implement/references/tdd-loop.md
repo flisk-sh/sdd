@@ -19,7 +19,7 @@ Pick the next task whose `deps` are all `done` — `done` as recorded on disk (`
    | **GOOD red** | test compiles, runs, fails on an assertion or «not implemented» | proceed to GREEN |
    | **BAD red** | the test itself won't compile / import-errors / references a symbol that the test got wrong | the test is broken, not the code — **fix the test**, re-run, re-classify |
    | **false-pass** | green on the very first run, before any production code | the test is too weak (asserts nothing real) — **strengthen it** until it's GOOD red |
-   | **NON-red** | skipped because its dependency is unavailable (e.g. Docker absent for an integration test) | not a pass and not a fail — record NON-red, governed by `require_integration` |
+   | **NON-red** | skipped because its dependency is unavailable (e.g. Docker absent for an integration test) | not a pass and not a fail — record NON-red, governed by require_integration |
 
 4. **Quote the failing line** (the assertion + expected-vs-actual, or the «undefined: X» line) before writing any production code. This is the proof that the test exercises the right thing.
 
@@ -27,7 +27,7 @@ A task with only a NON-red integration test and no unit coverage cannot be drive
 
 ## GREEN — minimal code to pass
 
-Write the **least** code that turns the quoted failing assertion green. No speculative generality, no unrelated edits, nothing outside the task's `files_hint`. Re-run the unit command; confirm the previously-quoted failure is now green and nothing else broke.
+Write the **least** code that turns the quoted failing assertion green. No speculative generality, no unrelated edits, nothing outside the task's files_hint. Re-run the unit command; confirm the previously-quoted failure is now green and nothing else broke.
 
 ## REFACTOR — clean while staying green
 
@@ -39,8 +39,8 @@ Run, per the detected commands + settings:
 
 - **unit** — must be green.
 - **integration** — green if available; NON-red recorded if Docker is absent under `require_integration: auto`; BLOCK was already enforced for `always`.
-- **lint** (if `gate_lint` and a linter resolved) — clean.
-- **vet/typecheck** (if `gate_vet` and a command resolved) — clean.
+- **lint** (if gate_lint and a linter resolved) — clean.
+- **vet/typecheck** (if gate_vet and a command resolved) — clean.
 
 Any hard-gate failure (unit red, or integration red when it ran, or lint/vet errors) → the task is not done. Fix, or escalate (see [`escalation.md`](./escalation.md)).
 
@@ -58,9 +58,9 @@ SDD-AC: AC-02
 SDD-AC: AC-04
 ```
 
-One `SDD-AC` trailer per AC the task satisfied; the `SDD-Task` trailer ties the commit to `tasks.json`. The task's status files (its `tasks/<task>.md`, `tasks/tracker.md`, `tasks.json`) are set to `done` **before** the commit and ride **in** it, so the commit that lands the code also records it done. (`per_phase` batches a phase's tasks into one commit; `off` leaves committing to the user but still updates every status file.)
+One `SDD-AC` trailer per AC the task satisfied; the `SDD-Task` trailer ties the commit to `tasks.json`. The task's status files (its `tasks/<task>.md`, `tasks/tracker.md`, `tasks.json`) are set to `done` **before** the commit and ride **in** it, so the commit that lands the code also records it done. (per_phase batches a phase's tasks into one commit; `off` leaves committing to the user but still updates every status file.)
 
-**Compile-coupled lane exception.** Tasks in one compile-coupled lane (a shared-contract change + its implementer(s), marked by `tasks` via the shared contract file in `files_hint`) cannot each be committed green alone — the contract change breaks every implementer at compile time. They run **one shared GATE and one commit**: the commit carries an `SDD-Task` trailer **per task** and all of their `SDD-AC` trailers together, and the body names the coupling (e.g. «compile-coupled: T3 interface change + T4 implementation»). This is a sanctioned exception to task-scoped commits, not a license to batch unrelated tasks.
+**Compile-coupled lane exception.** Tasks in one compile-coupled lane (a shared-contract change + its implementer(s), marked by `tasks` via the shared contract file in files_hint) cannot each be committed green alone — the contract change breaks every implementer at compile time. They run **one shared GATE and one commit**: the commit carries an `SDD-Task` trailer **per task** and all of their `SDD-AC` trailers together, and the body names the coupling (e.g. «compile-coupled: T3 interface change + T4 implementation»). This is a sanctioned exception to task-scoped commits, not a license to batch unrelated tasks.
 
 In parallel modes the **lead serializes commits in dependency order** even though the work happened concurrently — the history stays linear and bisectable.
 
@@ -84,25 +84,25 @@ files carry it, all written together:
 
 | Event | status / step |
 |---|---|
-| task picked in SELECT | `in_progress` / `SELECT` |
-| `test-author` dispatched (or RED begins inline) | `in_progress` / `RED` |
-| RED handover accepted (GOOD red quoted) | `in_progress` / `GREEN` |
-| `implementer` reports green | `in_progress` / `REFACTOR`, then `GATE` when the gate starts |
+| task picked in SELECT | in_progress / `SELECT` |
+| `test-author` dispatched (or RED begins inline) | in_progress / `RED` |
+| RED handover accepted (GOOD red quoted) | in_progress / `GREEN` |
+| `implementer` reports green | in_progress / `REFACTOR`, then `GATE` when the gate starts |
 | per-task `reviewer` dispatched (team mode, or when configured) | `review` / `REVIEW` |
 | commit about to run | `done` / `COMMIT` — set **before** the commit so it rides in it |
 | the commit fails (pre-commit hook, conflict) | `blocked` / `COMMIT — <first line of the failure>` — **never** leave `done` on disk without the commit; resume then asks instead of skipping uncommitted work |
-| escalation exhausted, or `stop_on_red` halts | `blocked` / `<step> — <reason>` (e.g. `GATE — lint red after 3 retries`) |
+| escalation exhausted, or stop_on_red halts | `blocked` / `<step> — <reason>` (e.g. `GATE — lint red after 3 retries`) |
 | dependents of a blocked task (`stop_on_red: false`) | `blocked` / `dep T<n> blocked` |
 
 `tdd: false` skips the `RED` / `GREEN` handover rows; the rest stand.
 
 **Resume.** At the start of every run (after the DAG is built), read `status` from `tasks.json`:
-`done` → skip the task; `in_progress` / `review` → reset to `todo` (that work was never committed —
+`done` → skip the task; in_progress / `review` → reset to `todo` (that work was never committed —
 the code it touched is either uncommitted in the tree or gone; say which tasks you reset);
 `blocked` → **ask** the user per task: retry it, or leave it blocked (and its dependents with it).
 Missing `status` → `todo`.
 
-**Transit rows are expected.** In team / workflow mode a task's commit carries `tracker.md` / `tasks.json` as they stand at that moment — other tasks may show `in_progress` there. That is harmless: resume resets any non-`done`, non-`blocked` row to `todo`.
+**Transit rows are expected.** In team / workflow mode a task's commit carries `tracker.md` / `tasks.json` as they stand at that moment — other tasks may show in_progress there. That is harmless: resume resets any non-`done`, non-`blocked` row to `todo`.
 
 **Who writes — one writer per run, never two.**
 
@@ -120,7 +120,7 @@ Missing `status` → `todo`.
 **The native task list is a mirror, never the source.** When the session exposes `TaskCreate` /
 `TaskUpdate`, the orchestrator (sequential engine, team lead, or the main session around a Workflow)
 creates one native task per `T<n>` at the start and updates it at each transition — status
-(`pending` / `in_progress` / `completed`) plus an `activeForm` naming the step («T3 · GREEN —
+(`pending` / in_progress / `completed`) plus an `activeForm` naming the step («T3 · GREEN —
 implementing order validation»). In team mode teammates may claim/complete native tasks themselves;
 the lead only fills the gaps. No such tools (newer models without `CLAUDE_CODE_ENABLE_TODO_TOOLS`,
 Codex CLI, Cursor) → skip silently ([`../../_shared/tool-adapters.md`](../../_shared/tool-adapters.md)).

@@ -17,7 +17,7 @@ frontend: ""             # "" = no frontend; else the framework/kit, e.g. "react
 
 > The **current** architecture (what exists today), produced by `survey` and read by
 > specify / design / data-model / implement. Refresh with `survey` when the repo drifts past
-> `reflects_commit`. This is generated; a hand-maintained `docs/architecture.md`, if present, is
+> reflects_commit. This is generated; a hand-maintained `docs/architecture.md`, if present, is
 > authoritative and reconciled below — not replaced.
 
 ## Stack

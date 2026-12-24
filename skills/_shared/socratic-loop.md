@@ -81,6 +81,6 @@ A consuming skill's `references/socratic.md` (or an inline ≤5-line block in `S
 - **Section/group list** walked in order (e.g. `specify`: the 5 AC coverage types; `design`: Arc42 §1–§12).
 - **Decision-types catalog** for this artifact (e.g. `design`: Strategic / Building-block / Crosscutting / Quality-scenario / Risk).
 - **Per-skill gate** run on Approved decisions, if any (e.g. `design`: blast-radius → ADR).
-- **Open-Questions table location** (which section absorbs `save_as_oq` rows).
+- **Open-Questions table location** (which section absorbs save_as_oq rows).
 
 Everything else — the 4-state machine, the edits-log schema, the cadence — comes from this file; the disk-write + commit discipline comes from [write-and-commit.md](./write-and-commit.md).

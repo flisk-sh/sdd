@@ -30,7 +30,7 @@ Every inlined chunk ends with a one-line **provenance signature**:
 
 **Inline budget.** Exactly what THIS task needs: only its own acceptance criteria, only the
 data-model fields and endpoints it touches. Cut a long chunk to the essential, mark it `abridged`,
-and link the full text. `context_budget` in the frontmatter carries the measured number, and an `L`
+and link the full text. context_budget in the frontmatter carries the measured number, and an `L`
 either gets split or gets its `# justified:` reason on that line — the `tasks` skill checks both.
 
 **Divergence risk.** An inline is a snapshot taken at breakdown time; upstream can move after it.
@@ -47,7 +47,7 @@ Do not invent the missing part. -->
 
 <!-- instruction: 2–4 lines. What must finish first (`deps`, by id + title), what is waiting on this
 one (`blocks`, by id + title), and why it sits in this wave. Name the lane it shares if any — an
-overlapping `files_hint` with another task, or a compile-coupled pair — so the executing agent knows
+overlapping files_hint with another task, or a compile-coupled pair — so the executing agent knows
 it is serialized rather than parallel. -->
 
 - **Blocked by:** <T0 — title> · **Blocks:** <T4 — title, T5 — title> · **Wave:** <n, and why>.
@@ -137,7 +137,7 @@ them here. -->
 
 <!-- instruction: atomic, ordered steps for the executing agent — the concrete change, scoped to
 ≤1 day / one reviewable PR. Each step names the file or dir it touches (consistent with
-`files_hint`). Migration task: write the staged up + down pair. Ports task: handler + its dto +
+files_hint). Migration task: write the staged up + down pair. Ports task: handler + its dto +
 errors. Keep it within one layer where possible. -->
 
 - [ ] <step — `path/to/file`>

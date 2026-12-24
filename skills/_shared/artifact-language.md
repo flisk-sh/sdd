@@ -1,7 +1,7 @@
-# Artifact language — the `artifact_language` switch (prose ↔ structure)
+# Artifact language — the artifact_language switch (prose ↔ structure)
 
 > **Reference-only.** Not a skill. Every artifact-writing skill reads this for the one rule of
-> the `artifact_language` key in `.claude/sdd.local.md` (defined in
+> the artifact_language key in `.claude/sdd.local.md` (defined in
 > [`settings-file.md`](./settings-file.md), default `en`):
 > **prose switches language, structure stays English.** Conversation language (questions +
 > option text) is a separate concern → [`ask-style.md`](./ask-style.md).
@@ -16,7 +16,7 @@ English, verbatim from the template. Concretely:
   fields of `tasks.json` (`title`, `dod`) and of `openapi.yaml` (`summary`, `description`).
 - **Structure (stays English):** section headings (verbatim from the template), frontmatter keys
   **and** values, file names, and every machine token listed below.
-- **The setting never leaks into artifacts:** `artifact_language` lives in `.claude/sdd.local.md`
+- **The setting never leaks into artifacts:** artifact_language lives in `.claude/sdd.local.md`
   only. Never write it (or any other settings key) into a document — an artifact's frontmatter
   keys come **verbatim from its template**, no improvised keys in any language.
 
@@ -29,11 +29,11 @@ artifacts — translating one silently breaks the pipeline:
   (CONTEXT.md) — and every other template heading, as a class.
 - Review verdict literals: `PASS`, `CHANGES REQUESTED`, `REVIEW_CLEAN`.
 - Tracker states `todo / in_progress / review / done` and task ids `T<n>`.
-- Frontmatter keys + values (`status: approved`, `test_cmd`, `reflects_commit`, `target_surfaces`, …)
+- Frontmatter keys + values (`status: approved`, test_cmd, reflects_commit, target_surfaces, …)
   and the `.size` / `.route` token files.
 - Mermaid keywords (`sequenceDiagram`, `participant`, `alt/else/end`, …) and diagram identifiers that
   name real modules / files / endpoints — labels translate, names don't.
-- `tasks.json` machine fields (`id`, `layer`, `deps`, `acs`, `files_hint`, `slug`) and OpenAPI
+- `tasks.json` machine fields (`id`, `layer`, `deps`, `acs`, files_hint, `slug`) and OpenAPI
   paths / `operationId` / status codes / schema names.
 - ADR `Status:` values (`Proposed`, `Accepted`, `Deprecated`, `Superseded`).
 

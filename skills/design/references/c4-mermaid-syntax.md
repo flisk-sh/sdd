@@ -81,7 +81,7 @@ C4Container
 - Datastores live *outside* the boundary if they're separate processes (almost always).
 - Show a background worker / scheduled job as its own container — its lifecycle matters even when it runs in-process.
 
-**Multi-surface features — one `Container` per declared `target_surface`.** When §4 declares more than one surface (frontmatter `target_surfaces` → [`../../_shared/surfaces.md`](../../_shared/surfaces.md)), §5 draws one container for each. A `[backend-service, web-frontend, mobile-app]` feature shows the SPA **and** the mobile app **and** the backend API — both UI surfaces *consume* the API's contract, neither authors one:
+**Multi-surface features — one `Container` per declared target_surface.** When §4 declares more than one surface (frontmatter target_surfaces → [`../../_shared/surfaces.md`](../../_shared/surfaces.md)), §5 draws one container for each. A `[backend-service, web-frontend, mobile-app]` feature shows the SPA **and** the mobile app **and** the backend API — both UI surfaces *consume* the API's contract, neither authors one:
 
 ```mermaid
 C4Container

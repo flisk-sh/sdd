@@ -23,7 +23,7 @@ branches the §5 ACs demand), builds the **screen inventory** (`SCR-NN` — the 
 details later), and maps every UI-touching AC to the flow/branch that shows it. The artifact is
 **always markdown + mermaid** whatever `docs/design-system.md` picks as the drawing tool — flows
 are flow-altitude, not visual design. `design` then reads it as **evidence** for the
-target-surface + UI-architecture decisions (the formal `target_surfaces` declaration stays
+target-surface + UI-architecture decisions (the formal target_surfaces declaration stays
 `design`'s); `sequences` aligns UI-driven flows on the SCR ids; `plan-tests` takes the
 e2e-through-UI paths from here.
 
@@ -33,7 +33,7 @@ e2e-through-UI paths from here.
 
 Question phrasing → [`../_shared/ask-style.md`](../_shared/ask-style.md); each diagram is confirmed
 **in prose, never as raw mermaid** → [`../_shared/diagram-presentation.md`](../_shared/diagram-presentation.md).
-Flow labels + prose follow `artifact_language` — mermaid keywords, SCR ids and AC ids stay English
+Flow labels + prose follow artifact_language — mermaid keywords, SCR ids and AC ids stay English
 → [`../_shared/artifact-language.md`](../_shared/artifact-language.md).
 
 ## Owner
@@ -60,7 +60,7 @@ here).
 1. **Gate + read.** `test -f docs/features/<slug>/spec.md` → missing = refuse with the pointer
    above. Read spec §1 (context), §4 (user stories — which touch a UI?), §5 (ACs), `CONTEXT.md`
    glossary, and `docs/design-system.md` (posture + tool; note its absence for the handoff).
-2. **Set the depth dial + platform.** Read `interview_depth` from `.claude/sdd.local.md` (else
+2. **Set the depth dial + platform.** Read interview_depth from `.claude/sdd.local.md` (else
    medium); unless `--depth=` was passed, ask ONE depth-selection `AskUserQuestion` per
    [`../_shared/ask-style.md`](../_shared/ask-style.md), then confirm the **platform posture** in
    the same call (second question): the design-system posture as «(Recommended)», deviation
@@ -81,7 +81,7 @@ here).
    assumptions ledger and proceed.
 5. **Fill the AC map + write.** Complete the AC-coverage table (every UI-touching §5 AC →
    flow/node/branch, or an explicit `N/A: <reason>`) on disk, re-validate every mermaid block, stamp
-   `updated_at`. No commit yet — it follows the self-check.
+   updated_at. No commit yet — it follows the self-check.
 6. **Structural self-check** — per [`../_shared/self-check.md`](../_shared/self-check.md): re-read
    the file from disk and verify **4 items**: (1) every UI-touching §4 user story has a flow;
    (2) every flow node's SCR id exists in the inventory (and every inventory row appears in ≥1
@@ -110,7 +110,7 @@ here).
 - **Drawing screens here.** Components, states, layout belong to `screens`; this artifact is the
   movement between screens, not their content.
 - **Deciding architecture here.** «SPA vs SSR», «this needs a websocket» — flag it as design input;
-  `design` decides and declares `target_surfaces`.
+  `design` decides and declares target_surfaces.
 - **Raw mermaid as the confirmation prompt** — the anti-pattern
   [`diagram-presentation.md`](../_shared/diagram-presentation.md) exists to kill.
 - **Skipping backend-only stories silently.** List them as out of scope with one line — the reader

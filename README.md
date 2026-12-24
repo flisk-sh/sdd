@@ -196,7 +196,7 @@ datastores, conventions, a C4 of what exists — so no later stage re-opens "wha
 architecture?" `specify`/`design`/`data-model`/`implement` all read it. An empty repo gets a short
 foundation session instead (`mode: greenfield-bootstrap` + a scaffold `tasks.json` that
 `/sdd:scaffold` materializes — after `roadmap` when there is a brief, since the skeleton is the
-roadmap's step 1). Refresh once the repo drifts past its recorded `reflects_commit`.
+roadmap's step 1). Refresh once the repo drifts past its recorded reflects_commit.
 
 **The idea, decomposed.** `roadmap` breaks it into `docs/roadmap.md`: source-anchored steps sized
 XS–XL or `fog` (unformulated work waits in `Not yet specified` until a recon pass sharpens it), a
@@ -213,7 +213,7 @@ never a change to *what* gets covered:
 |---|---|---|---|
 | **Interview depth** (easy / medium / hard) | how many questions `specify` / `clarify` / `design` ask | `/sdd:config`, or `--depth=` inline for one run | [`interview-depth.md`](./skills/_shared/interview-depth.md) |
 | **Target surface** (backend-service / web-frontend / mobile-app / desktop-app / cli / worker / library-sdk) | which C4 container the feature targets; gates the `ui` task layer, UI-driven sequences, and the frontend test tiers | declared by `design` §4, from the spec's "for whom" | [`surfaces.md`](./skills/_shared/surfaces.md) |
-| **Judgment model & effort** | which model tier the judgment agents (reviewer/critic/devils-advocate/strategist/analyst) run at; L/XL escalates critical verifications to `effort: xhigh` | `/sdd:config` (writes `judgment_model`, `model_<role>`, `effort_<role>`) | [`agent-roster.md`](./skills/_shared/agent-roster.md) |
+| **Judgment model & effort** | which model tier the judgment agents (reviewer/critic/devils-advocate/strategist/analyst) run at; L/XL escalates critical verifications to `effort: xhigh` | `/sdd:config` (writes judgment_model, `model_<role>`, `effort_<role>`) | [`agent-roster.md`](./skills/_shared/agent-roster.md) |
 | **Route** (quick / standard / full) | how aggressively optional stages (clarify/sequences/data-model/api/plan-tests) auto-skip when their N/A condition holds | `.route`, defaulted by size (XS/S → quick, M → standard, L/XL → full) and confirmed at `classify-size` | [`size-matrix.md`](./skills/_shared/size-matrix.md) |
 
 No dial weakens diagram presentation (always confirmed **in prose**, written to file, never
@@ -265,12 +265,12 @@ Grouped the way `/sdd:config` asks about them — one answer per group, several 
 
 | Group | Keys | Default | What it decides |
 |---|---|---|---|
-| **Interview depth** | `interview_depth` | `medium` | how many questions `specify` / `clarify` / `design` ask before deciding for you; never changes *what* is covered |
-| **Document language** | `artifact_language` | `en` | the prose language of every pipeline document; headings, frontmatter and machine tokens stay English |
-| **Model tier** | `judgment_model`, `model_test_author`, `model_implementer`, `model_reviewer`, `effort_test_author`, `effort_implementer`, `effort_reviewer` | judgment `opus`, execution `sonnet` | which tier the judgment agents and the execution agents run at. `judgment_model` is one switch for all five judges; `opus` is a floor, not a pin |
-| **Strictness & gates** | `tdd`, `stop_on_red`, `max_red_retries`, `gate_lint`, `gate_vet`, `require_integration` | `true` / `true` / `3` / `true` / `true` / `auto` | whether the failing test comes first, what a surviving red does to the run, and which tiers the per-task gate runs |
-| **Execution & commits** | `team_mode`, `workflow_mode`, `max_parallel_agents`, `isolation`, `auto_commit`, `branch_strategy` | `false` / `auto` / `3` / `worktree` / `per_task` / `feature` | sequential vs. agent team vs. dynamic workflow, how wide it fans out, and how finely the work commits (every document stage also commits its own documents, one commit per document; `auto_commit: off` turns that off too). `team_mode` / `workflow_mode` need Claude Code — on Codex CLI and Cursor they clamp to sequential |
-| **Commands** *(never asked)* | `cmd_test_unit`, `cmd_test_integration`, `cmd_lint`, `cmd_vet` | `""` | empty means autodetect, which beats a pinned command that goes stale. Fill one only for a repo the cascade can't read |
+| **Interview depth** | interview_depth | `medium` | how many questions `specify` / `clarify` / `design` ask before deciding for you; never changes *what* is covered |
+| **Document language** | artifact_language | `en` | the prose language of every pipeline document; headings, frontmatter and machine tokens stay English |
+| **Model tier** | judgment_model, model_test_author, model_implementer, model_reviewer, effort_test_author, effort_implementer, effort_reviewer | judgment `opus`, execution `sonnet` | which tier the judgment agents and the execution agents run at. judgment_model is one switch for all five judges; `opus` is a floor, not a pin |
+| **Strictness & gates** | `tdd`, stop_on_red, max_red_retries, gate_lint, gate_vet, require_integration | `true` / `true` / `3` / `true` / `true` / `auto` | whether the failing test comes first, what a surviving red does to the run, and which tiers the per-task gate runs |
+| **Execution & commits** | team_mode, workflow_mode, max_parallel_agents, `isolation`, auto_commit, branch_strategy | `false` / `auto` / `3` / `worktree` / per_task / `feature` | sequential vs. agent team vs. dynamic workflow, how wide it fans out, and how finely the work commits (every document stage also commits its own documents, one commit per document; `auto_commit: off` turns that off too). team_mode / workflow_mode need Claude Code — on Codex CLI and Cursor they clamp to sequential |
+| **Commands** *(never asked)* | cmd_test_unit, cmd_test_integration, cmd_lint, cmd_vet | `""` | empty means autodetect, which beats a pinned command that goes stale. Fill one only for a repo the cascade can't read |
 
 Command detection (for `implement`'s gate) is a stack-agnostic cascade: settings override →
 Makefile → `package.json` scripts → language manifests → Docker probe for integration.

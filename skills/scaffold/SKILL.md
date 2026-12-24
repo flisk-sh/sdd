@@ -38,15 +38,15 @@ Architect / Tech Lead — the same person who fixed the foundation in `survey`.
 ## Inputs
 
 - `docs/architecture-map.md` with `mode: greenfield-bootstrap` — the decided stack, module
-  structure, conventions, and the machine keys (`build_cmd`, `test_cmd`, `lint_cmd`,
-  `migration_tool`, `frontend`).
+  structure, conventions, and the machine keys (build_cmd, test_cmd, lint_cmd,
+  migration_tool, `frontend`).
 - `docs/features/_scaffold/tasks.json` — the S1–S5 scaffold plan (`layer: scaffold`, `slug: "_scaffold"`).
 
 ## Protocol
 
 1. **Hard gate.** Both inputs must exist: `docs/architecture-map.md` whose frontmatter says
    `mode: greenfield-bootstrap`, AND `docs/features/_scaffold/tasks.json` parsing as the scaffold
-   contract (`slug: "_scaffold"`, `layer: scaffold` tasks with `id`/`title`/`deps`/`dod`/`files_hint`).
+   contract (`slug: "_scaffold"`, `layer: scaffold` tasks with `id`/`title`/`deps`/`dod`/files_hint).
    Either missing → **refuse**: «run `survey` first — its greenfield session fixes the foundation and
    emits the scaffold plan». A map without the greenfield marker means the repo is already real —
    refuse too and point at `/sdd:specify <slug>`. If the skeleton already exists (every S-task's
@@ -63,20 +63,20 @@ Architect / Tech Lead — the same person who fixed the foundation in `survey`.
 3. **Materialize sequentially inline.** Execute the S-tasks one by one in dependency order, in this
    session — deliberately **no** agent team, no Workflow, no `implement` decision tree: `_scaffold`
    has no `.size`/`.route`, and five structural tasks need no orchestration. Per task: create the
-   files its `files_hint` names, to the map's conventions; verify its `dod`; record it done. A task
+   files its files_hint names, to the map's conventions; verify its `dod`; record it done. A task
    that genuinely doesn't apply (e.g. no datastore → the migration task) is **explicitly dropped
    with a stated reason** — never silently skipped.
 4. **Drive the smoke test green.** Write the smoke test as part of the harness task, then run the
    full anchor with the map's machine-key commands: build + boot + the empty test suite + the
    migration tool (apply + revert). Iterate until GREEN — a red skeleton is not done.
 5. **Reconcile the map's machine keys.** If the commands that actually worked differ from the map's
-   frontmatter (`build_cmd` / `test_cmd` / `lint_cmd` / `migration_tool`), **update the map** —
+   frontmatter (build_cmd / test_cmd / lint_cmd / migration_tool), **update the map** —
    `implement`'s command-detection cascade reads these keys; stale keys poison every later feature.
 6. **Structural self-check** — per [`../_shared/self-check.md`](../_shared/self-check.md), **before
    any commit**: verify **4 items**: (1) the smoke test was actually executed and is green (build +
    boot + empty suite + migration tool — command output in hand, not assumed); (2) every S-task is
    done or explicitly dropped with a reason; (3) the map's machine keys match the commands that just
-   ran (updated if they diverged); (4) every file the S-tasks' `files_hint` names exists on disk and
+   ran (updated if they diverged); (4) every file the S-tasks' files_hint names exists on disk and
    is not gitignored. Fix + re-check ≤2 cycles; surface anything unresolved — an unresolved item
    means no commits.
 7. **Commit** per [`../_shared/write-and-commit.md`](../_shared/write-and-commit.md) — the skeleton
