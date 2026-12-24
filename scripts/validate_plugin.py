@@ -541,7 +541,7 @@ def main() -> int:
               "install.sh's awk no longer extracts the documented frontmatter from "
               "_shared/settings-file.md — check the `## The documented frontmatter` heading and "
               "that it is still followed by exactly one ```yaml block")
-        check(body.startswith("## What each key does") and "**`interview_depth`**" in body,
+        check(body.startswith("## What each key does") and "**interview_depth**" in body,
               f"install.sh extracts the «What each key does» body ({len(body.splitlines())} lines)",
               "install.sh's awk no longer extracts the «What each key does» section from "
               "_shared/settings-file.md — was the heading renamed or moved?")
